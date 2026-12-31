@@ -189,6 +189,31 @@ button {
   cursor: pointer;
 }
 
+.logo.gallery-tile,
+.logo.gallery-tile:hover,
+.logo.gallery-tile:focus-visible {
+  width: auto;
+  height: auto;
+  min-width: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  outline-offset: 4px;
+  overflow: visible;
+}
+
+.logo.gallery-tile .brand-logo {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  object-position: center;
+}
+
 .brand-logo {
   display: block;
   width: 78px;
@@ -3694,6 +3719,12 @@ body {
     height: 58px;
   }
 
+  .logo.gallery-tile,
+  .logo.gallery-tile .brand-logo {
+    width: 58px;
+    height: 58px;
+  }
+
   .logo-mark {
     width: 42px;
     height: 42px;
@@ -3802,6 +3833,12 @@ body {
   }
 
   .brand-logo {
+    width: 52px;
+    height: 52px;
+  }
+
+  .logo.gallery-tile,
+  .logo.gallery-tile .brand-logo {
     width: 52px;
     height: 52px;
   }
