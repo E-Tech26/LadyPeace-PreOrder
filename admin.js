@@ -1,5 +1,5 @@
-const SUPABASE_URL = "https://xgqnvseydmunlqtmjmjl.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable__x4QtJfkejZegucTb-sc6w_QJ8PUiVK";
+const SUPABASE_URL = "https://erxwfakszjrfcpmpifss.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_eYN0OEd6IXwjMnd8o0zHdw_p7xESiKh";
 
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -24,12 +24,155 @@ const adminOrders = document.getElementById("adminOrders");
 const adminOrderStatus = document.getElementById("adminOrderStatus");
 const refreshAdminOrdersButton = document.getElementById("refreshAdminOrders");
 const productImageBucket = "product-images";
+const siteAssetBucket = "site-assets";
+const logoStorageKey = "ladyPeaceLogoUrl";
+const logoForm = document.getElementById("logoForm");
+const siteLogoFile = document.getElementById("siteLogoFile");
+const logoStatus = document.getElementById("logoStatus");
+const saveLogoButton = document.getElementById("saveLogoButton");
+const removeLogoButton = document.getElementById("removeLogoButton");
+const adminLogoPreviewImage = document.getElementById("adminLogoPreviewImage");
+const adminLogoPreviewFallback = document.getElementById("adminLogoPreviewFallback");
 let adminProductRecords = [];
 let ordersChannel = null;
+let currentLogoUrl = "";
 
 function showStatus(element, message, isError = false) {
   element.textContent = message;
   element.className = `form-status ${isError ? "error" : "success"}`;
+}
+
+function applyAdminLogoPreview(url) {
+  if (url) {
+    adminLogoPreviewImage.src = url;
+    adminLogoPreviewImage.hidden = false;
+    adminLogoPreviewFallback.hidden = true;
+  } else {
+    adminLogoPreviewImage.removeAttribute("src");
+    adminLogoPreviewImage.hidden = true;
+    adminLogoPreviewFallback.hidden = false;
+  }
+}
+
+async function loadLogoSetting() {
+  const { data, error } = await supabaseClient
+    .from("site_settings")
+    .select("logo_url")
+    .eq("id", "main")
+    .maybeSingle();
+
+  if (!error && data) {
+    currentLogoUrl = data.logo_url || "";
+  } else {
+    currentLogoUrl = localStorage.getItem(logoStorageKey) || "";
+  }
+
+  applyAdminLogoPreview(currentLogoUrl);
+  if (error) {
+    console.error("Logo setting loading error:", error);
+  }
+}
+
+async function saveLogo(event) {
+  event.preventDefault();
+  const file = siteLogoFile.files[0];
+  if (!file) {
+    showStatus(logoStatus, "Choose a logo image first.", true);
+    return;
+  }
+
+  const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/svg+xml"];
+  if (!allowedTypes.includes(file.type)) {
+    showStatus(logoStatus, "Choose a JPG, PNG, WebP or SVG logo.", true);
+    return;
+  }
+  if (file.size > 2 * 1024 * 1024) {
+    showStatus(logoStatus, "Logo images must be 2 MB or smaller.", true);
+    return;
+  }
+
+  saveLogoButton.disabled = true;
+  saveLogoButton.textContent = "Uploading...";
+
+  try {
+    const extension = file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g, "") || "png";
+    const imagePath = `logo-${Date.now()}-${Math.random().toString(36).slice(2)}.${extension}`;
+    const { error: uploadError } = await supabaseClient.storage
+      .from(siteAssetBucket)
+      .upload(imagePath, file, { cacheControl: "3600", upsert: false, contentType: file.type });
+    if (uploadError) throw new Error(uploadError.message);
+
+    const { data: publicUrlData } = supabaseClient.storage
+      .from(siteAssetBucket)
+      .getPublicUrl(imagePath);
+    const logoUrl = publicUrlData.publicUrl;
+
+    const { error: settingsError } = await supabaseClient
+      .from("site_settings")
+      .upsert({
+        id: "main",
+        logo_url: logoUrl,
+        updated_at: new Date().toISOString()
+      }, { onConflict: "id" });
+    if (settingsError) {
+      await supabaseClient.storage.from(siteAssetBucket).remove([imagePath]);
+      throw new Error(settingsError.message);
+    }
+
+    if (currentLogoUrl) {
+      const oldPath = getLogoStoragePath(currentLogoUrl);
+      if (oldPath && oldPath !== imagePath) {
+        await supabaseClient.storage.from(siteAssetBucket).remove([oldPath]);
+      }
+    }
+
+    currentLogoUrl = logoUrl;
+    localStorage.setItem(logoStorageKey, logoUrl);
+    applyAdminLogoPreview(logoUrl);
+    logoForm.reset();
+    showStatus(logoStatus, "Logo updated successfully.");
+  } catch (error) {
+    console.error("Logo save error:", error);
+    showStatus(logoStatus, error.message || "The logo could not be uploaded.", true);
+  } finally {
+    saveLogoButton.disabled = false;
+    saveLogoButton.textContent = "Upload Logo";
+  }
+}
+
+function getLogoStoragePath(url) {
+  const { data } = supabaseClient.storage.from(siteAssetBucket).getPublicUrl("");
+  const publicRoot = data.publicUrl.replace(/\/$/, "");
+  if (!url || !url.startsWith(`${publicRoot}/`)) return null;
+  return url.slice(publicRoot.length + 1).split("?")[0].split("/").map(decodeURIComponent).join("/");
+}
+
+async function removeLogo() {
+  removeLogoButton.disabled = true;
+  try {
+    const oldPath = getLogoStoragePath(currentLogoUrl);
+    const { error } = await supabaseClient
+      .from("site_settings")
+      .upsert({
+        id: "main",
+        logo_url: null,
+        updated_at: new Date().toISOString()
+      }, { onConflict: "id" });
+    if (error) throw new Error(error.message);
+
+    if (oldPath) {
+      await supabaseClient.storage.from(siteAssetBucket).remove([oldPath]);
+    }
+    currentLogoUrl = "";
+    localStorage.removeItem(logoStorageKey);
+    applyAdminLogoPreview("");
+    showStatus(logoStatus, "The default logo has been restored.");
+  } catch (error) {
+    console.error("Logo remove error:", error);
+    showStatus(logoStatus, error.message || "The logo could not be removed.", true);
+  } finally {
+    removeLogoButton.disabled = false;
+  }
 }
 
 function escapeHtml(value) {
@@ -522,7 +665,7 @@ async function showAdmin(session) {
 
   loginForm.hidden = true;
   adminArea.hidden = false;
-  await Promise.all([loadAdminReviews(), loadAdminProducts(), loadAdminOrders()]);
+  await Promise.all([loadLogoSetting(), loadAdminReviews(), loadAdminProducts(), loadAdminOrders()]);
   subscribeToOrders();
 }
 
@@ -540,6 +683,8 @@ clearAdminProductSearch.addEventListener("click", () => {
   adminProductSearch.focus();
 });
 refreshAdminOrdersButton.addEventListener("click", loadAdminOrders);
+logoForm.addEventListener("submit", saveLogo);
+removeLogoButton.addEventListener("click", removeLogo);
 
 loginForm.addEventListener("submit", async event => {
   event.preventDefault();

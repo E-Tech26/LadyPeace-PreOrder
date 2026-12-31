@@ -165,8 +165,8 @@ document.querySelectorAll("[data-taa-products]").forEach(productArea => {
 });
 
 /* SUPABASE CONFIGURATION */
-const SUPABASE_URL = "https://xgqnvseydmunlqtmjmjl.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable__x4QtJfkejZegucTb-sc6w_QJ8PUiVK";
+const SUPABASE_URL = "https://erxwfakszjrfcpmpifss.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_eYN0OEd6IXwjMnd8o0zHdw_p7xESiKh";
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const cartItemsElement = document.getElementById("cartItems");
 const cartTotalElement = document.getElementById("cartTotal");
@@ -808,6 +808,7 @@ async function loadMenuProducts() {
 renderCart();
 renderCustomerOrders();
 syncCustomerOrderHistory();
+loadSiteLogo();
 
 const reviewsList = document.getElementById("reviewsList");
 const reviewSummary = document.getElementById("reviewSummary");
