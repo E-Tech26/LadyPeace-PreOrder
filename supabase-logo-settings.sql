@@ -45,3 +45,36 @@ for all
 to authenticated
 using (bucket_id = 'site-assets' and public.is_admin())
 with check (bucket_id = 'site-assets' and public.is_admin());
+
+-- LadyPeace administrator authorization
+create table if not exists public.admin_users (
+  user_id uuid primary key references auth.users(id) on delete cascade
+);
+
+insert into public.admin_users (user_id)
+select id
+from auth.users
+where lower(email) = lower('emekapeace36@gmail.com')
+on conflict (user_id) do nothing;
+
+create or replace function public.is_admin()
+returns boolean
+language sql
+security definer
+stable
+set search_path = public, auth
+as $$
+  select exists (
+    select 1
+    from public.admin_users
+    where user_id = auth.uid()
+  );
+$$;
+
+grant execute on function public.is_admin() to authenticated;
+
+-- Run this verification query after the setup above:
+-- select u.email, u.id as auth_user_id, a.user_id as authorized_admin_id
+-- from auth.users u
+-- left join public.admin_users a on a.user_id = u.id
+-- where lower(u.email) = lower('emekapeace36@gmail.com');

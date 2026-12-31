@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin - LadyPeace Pre-order</title>
-  <link rel="stylesheet" href="styles.css?v=33">
+  <title>Restaurant Admin - E-Class Restaurant & Bar</title>
+  <link rel="stylesheet" href="styles.css?v=30">
 </head>
 <body>
   <main class="section">
     <div class="container admin-container">
       <div class="section-heading">
-        <h2>LadyPeace Admin</h2>
+        <h2>Restaurant Admin</h2>
       </div>
 
       <form id="loginForm" class="form-panel admin-panel">
@@ -31,44 +31,14 @@
 
       <section id="adminArea" hidden>
         <div class="admin-toolbar">
-          <a href="index.html#menu" class="btn btn-primary">View Website Shop</a>
+          <a href="index.html#menu" class="btn btn-primary">View Website Menu</a>
           <button id="logoutButton" class="btn" type="button">Sign Out</button>
         </div>
-        <details class="admin-collapsible admin-branding" open>
-          <summary class="admin-collapsible-summary">
-            <div>
-              <h2>Website Logo</h2>
-              <p>Upload a logo to replace the LP mark in the storefront header.</p>
-            </div>
-            <span class="admin-collapsible-arrow" aria-hidden="true">⌄</span>
-          </summary>
-          <div class="admin-collapsible-content">
-            <form id="logoForm" class="form-panel admin-logo-form">
-              <div class="admin-logo-preview">
-                <div class="logo-mark" id="adminLogoPreview">
-                  <img id="adminLogoPreviewImage" alt="Current website logo" hidden>
-                  <span id="adminLogoPreviewFallback">LP</span>
-                </div>
-                <div>
-                  <strong>Current logo</strong>
-                  <p>Recommended: square PNG or WebP with a transparent background.</p>
-                </div>
-              </div>
-              <div class="field full">
-                <label for="siteLogoFile">Choose logo image *</label>
-                <input id="siteLogoFile" name="logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" required>
-              </div>
-              <button id="saveLogoButton" class="btn btn-primary" type="submit">Upload Logo</button>
-              <button id="removeLogoButton" class="btn btn-outline-blue" type="button">Restore Default</button>
-              <div id="logoStatus" class="form-status" aria-live="polite"></div>
-            </form>
-          </div>
-        </details>
         <details class="admin-collapsible admin-products" open>
           <summary class="admin-collapsible-summary">
             <div>
-              <h2>Manage Shop Products</h2>
-              <p>Add or edit product details here. Saved changes appear on the website shop.</p>
+              <h2>Manage Menu Products</h2>
+              <p>Add or edit product details here. Saved changes appear on the website menu.</p>
             </div>
             <span class="admin-collapsible-arrow" aria-hidden="true">⌄</span>
           </summary>
@@ -84,12 +54,18 @@
                 <label for="productCategory">Category *</label>
                 <select id="productCategory" name="category" required>
                   <option value="">Choose a category</option>
-                  <option>Appliances</option>
-                  <option>Phone &amp; Tablets</option>
-                  <option>Health &amp; Beauty</option>
-                  <option>Electronics</option>
-                  <option>Fashion - Men</option>
-                  <option>Fashion - Women</option>
+                  <option>Hot Starter</option>
+                  <option>Breakfast</option>
+                  <option>Dice &amp; Spice</option>
+                  <option>Side Dishes</option>
+                  <option>Cold Starter</option>
+                  <option>Italian Corner</option>
+                  <option>Grill</option>
+                  <option>Continental</option>
+                  <option>Special Soup</option>
+                  <option>Nigerian Main Soup</option>
+                  <option>Nigerian Main Swallow</option>
+                  <option>Drinks</option>
                 </select>
               </div>
               <div class="field">
@@ -110,7 +86,7 @@
                 <textarea id="productDescription" name="description" maxlength="500"></textarea>
               </div>
               <div class="field full product-availability">
-                <label><input id="productAvailable" name="is_available" type="checkbox" checked> Available in the shop</label>
+                <label><input id="productAvailable" name="is_available" type="checkbox" checked> Available on the menu</label>
               </div>
               <div class="field full admin-product-actions">
                 <button id="saveProductButton" class="btn btn-primary" type="submit">Add Product</button>
@@ -169,6 +145,6 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="admin.js?v=16"></script>
+  <script src="admin.js?v=13"></script>
 </body>
 </html>

@@ -93,6 +93,32 @@ if ("IntersectionObserver" in window) {
 /* FOOTER YEAR */
 document.getElementById("currentYear").textContent = new Date().getFullYear();
 
+/* LIVE HERO DATE AND TIME */
+(function startHeroLiveClock() {
+  const dateElement = document.getElementById("heroLiveDate");
+  const clockElement = document.getElementById("heroLiveClock");
+  if (!dateElement || !clockElement) return;
+
+  function updateHeroLiveClock() {
+    const now = new Date();
+    dateElement.textContent = new Intl.DateTimeFormat("en-US", {
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+      year: "numeric"
+    }).format(now);
+    clockElement.textContent = new Intl.DateTimeFormat("en-US", {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true
+    }).format(now);
+  }
+
+  updateHeroLiveClock();
+  setInterval(updateHeroLiveClock, 1000);
+})();
+
 /* MENU SEARCH */
 const menuSearchForm = document.getElementById("menuSearchForm");
 const menuSearchInput = document.getElementById("menuSearchInput");
@@ -178,7 +204,7 @@ const checkoutStatus = document.getElementById("checkoutStatus");
 const confirmOrderButton = document.getElementById("confirmOrderButton");
 const sendWhatsAppOrderButton = document.getElementById("sendWhatsAppOrderButton");
 const ordersElement = document.querySelector("[data-taa-orders]");
-const customerOrderStorageKey = "ladyPeaceCustomerOrders";
+const customerOrderStorageKey = "eclassCustomerOrders";
 let menuProducts = [];
 let cartItems = [];
 let cartToastTimer;
@@ -476,16 +502,7 @@ document.querySelectorAll('a[href="#cart-area"]').forEach(link => {
 
 function getCustomerOrders() {
   try {
-    let storedOrders = localStorage.getItem(customerOrderStorageKey);
-    if (!storedOrders) {
-      const legacyOrders = localStorage.getItem("eclassCustomerOrders");
-      if (legacyOrders) {
-        localStorage.setItem(customerOrderStorageKey, legacyOrders);
-        localStorage.removeItem("eclassCustomerOrders");
-        storedOrders = legacyOrders;
-      }
-    }
-    const orders = JSON.parse(storedOrders || "[]");
+    const orders = JSON.parse(localStorage.getItem(customerOrderStorageKey) || "[]");
     return Array.isArray(orders) ? orders : [];
   } catch (error) {
     console.error("Customer order history could not be read:", error);
@@ -535,7 +552,7 @@ async function syncCustomerOrderHistory() {
     (data || []).forEach(order => {
       syncedOrders.push({
         id: order.id,
-        reference: `LP-${String(order.id).slice(0, 8).toUpperCase()}`,
+        reference: `ECL-${String(order.id).slice(0, 8).toUpperCase()}`,
         status: order.status,
         createdAt: order.created_at,
         total: Number(order.total),
@@ -714,7 +731,7 @@ checkoutForm.addEventListener("submit", async event => {
 
     const order = {
       id: data,
-      reference: `LP-${String(data).slice(0, 8).toUpperCase()}`,
+      reference: `ECL-${String(data).slice(0, 8).toUpperCase()}`,
       status: "New",
       createdAt: new Date().toISOString(),
       total: selectedCartItems.reduce((sum, item) => sum + item.price * item.quantity, 0),
@@ -808,7 +825,6 @@ async function loadMenuProducts() {
 renderCart();
 renderCustomerOrders();
 syncCustomerOrderHistory();
-loadSiteLogo();
 
 const reviewsList = document.getElementById("reviewsList");
 const reviewSummary = document.getElementById("reviewSummary");
