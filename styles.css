@@ -183,20 +183,24 @@ button {
   align-items: center;
   gap: 11px;
   flex-shrink: 0;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
 }
 
 .brand-logo {
   display: block;
-  width: 220px;
+  width: 78px;
   height: 78px;
   object-fit: contain;
-  object-position: left center;
+  object-position: center;
   flex-shrink: 0;
 }
 
 .footer-brand-logo {
   display: block;
-  width: 220px;
+  width: 78px;
   max-width: 100%;
   height: 78px;
   margin-bottom: 14px;
@@ -3686,8 +3690,8 @@ body {
   }
 
   .brand-logo {
-    width: 170px;
-    height: 66px;
+    width: 58px;
+    height: 58px;
   }
 
   .logo-mark {
@@ -3798,8 +3802,8 @@ body {
   }
 
   .brand-logo {
-    width: 150px;
-    height: 58px;
+    width: 52px;
+    height: 52px;
   }
 
   .logo-text strong {
