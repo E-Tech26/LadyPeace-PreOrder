@@ -50,21 +50,6 @@ button {
   margin: auto;
 }
 
-.hero-live-time {
-  justify-self: center;
-  transform: translateY(-18px);
-  width: min(240px, 82%);
-  padding: 9px 12px 10px;
-}
-
-.hero-live-date {
-  font-size: .72rem;
-}
-
-.hero-live-clock {
-  font-size: 1.65rem;
-}
-
 .hero-tag {
   max-width: 100%;
   padding: 10px 14px;
@@ -399,48 +384,11 @@ button {
 .hero-visual {
   position: relative;
   min-height: 440px;
-  display: grid;
-  grid-template-rows: auto 330px;
-  gap: 8px;
-  align-content: start;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.hero-live-time {
-  position: relative;
-  justify-self: end;
-  transform: translateY(-24px);
-  z-index: 3;
-  width: min(290px, 82%);
-  padding: 11px 18px 12px;
-  border: 2px solid #55d7ff;
-  border-radius: 22px;
-  background: #08345f;
-  color: white;
-  box-shadow: 0 12px 28px rgba(0, 32, 78, .24);
-  text-align: center;
-}
-
-.hero-live-date,
-.hero-live-clock {
-  display: block;
-}
-
-.hero-live-date {
-  margin-bottom: 3px;
-  font-size: .82rem;
-  font-weight: 800;
-  white-space: nowrap;
-}
-
-.hero-live-clock {
-  color: #53dcff;
-  font-size: 1.75rem;
-  line-height: 1;
-  letter-spacing: 2px;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
 
 .hero-food {
   width: min(330px, 100%);
@@ -721,18 +669,6 @@ button {
 
   .hero-visual {
     min-height: 360px;
-  }
-
-  .hero-live-time {
-    justify-self: center;
-  }
-
-  .hero-live-date {
-    font-size: .68rem;
-  }
-
-  .hero-live-clock {
-    font-size: 1.45rem;
   }
 
   .menu-search-controls {
@@ -3249,16 +3185,6 @@ body {
   backdrop-filter: blur(10px);
 }
 
-.hero-live-time {
-  top: 28px;
-  right: 28px;
-  width: 210px;
-  border: 1px solid rgba(255,255,255,.22);
-  border-radius: 12px;
-  background: rgba(61,45,8,.72);
-  backdrop-filter: blur(10px);
-  transform: none;
-}
 
 .hero-food {
   bottom: 18px;
@@ -3765,11 +3691,6 @@ body {
     min-height: 380px;
   }
 
-  .hero-live-time {
-    top: 28px;
-    right: 28px;
-  }
-
   .highlight-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -3858,10 +3779,6 @@ body {
 
   .hero-visual {
     min-height: 320px;
-  }
-
-  .hero-live-time {
-    width: 180px;
   }
 
   .floating-label {
