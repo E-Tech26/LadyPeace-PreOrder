@@ -194,7 +194,7 @@ button {
 .logo.gallery-tile:focus-visible {
   width: auto;
   height: auto;
-  min-width: 78px;
+  min-width: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -208,16 +208,16 @@ button {
 }
 
 .logo.gallery-tile .brand-logo {
-  width: 78px;
-  height: 78px;
+  width: 48px;
+  height: 48px;
   object-fit: contain;
   object-position: center;
 }
 
 .brand-logo {
   display: block;
-  width: 78px;
-  height: 78px;
+  width: 48px;
+  height: 48px;
   object-fit: contain;
   object-position: center;
   flex-shrink: 0;
@@ -225,9 +225,9 @@ button {
 
 .footer-brand-logo {
   display: block;
-  width: 78px;
+  width: 48px;
   max-width: 100%;
-  height: 78px;
+  height: 48px;
   margin-bottom: 14px;
   object-fit: contain;
   object-position: left center;
@@ -3715,14 +3715,14 @@ body {
   }
 
   .brand-logo {
-    width: 58px;
-    height: 58px;
+    width: 44px;
+    height: 44px;
   }
 
   .logo.gallery-tile,
   .logo.gallery-tile .brand-logo {
-    width: 58px;
-    height: 58px;
+    width: 44px;
+    height: 44px;
   }
 
   .logo-mark {
@@ -3833,14 +3833,14 @@ body {
   }
 
   .brand-logo {
-    width: 52px;
-    height: 52px;
+    width: 42px;
+    height: 42px;
   }
 
   .logo.gallery-tile,
   .logo.gallery-tile .brand-logo {
-    width: 52px;
-    height: 52px;
+    width: 42px;
+    height: 42px;
   }
 
   .logo-text strong {
