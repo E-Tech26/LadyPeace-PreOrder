@@ -204,7 +204,7 @@ const checkoutStatus = document.getElementById("checkoutStatus");
 const confirmOrderButton = document.getElementById("confirmOrderButton");
 const sendWhatsAppOrderButton = document.getElementById("sendWhatsAppOrderButton");
 const ordersElement = document.querySelector("[data-taa-orders]");
-const customerOrderStorageKey = "eclassCustomerOrders";
+const customerOrderStorageKey = "ladyPeaceCustomerOrders";
 let menuProducts = [];
 let cartItems = [];
 let cartToastTimer;
@@ -552,7 +552,7 @@ async function syncCustomerOrderHistory() {
     (data || []).forEach(order => {
       syncedOrders.push({
         id: order.id,
-        reference: `ECL-${String(order.id).slice(0, 8).toUpperCase()}`,
+        reference: `LP-${String(order.id).slice(0, 8).toUpperCase()}`,
         status: order.status,
         createdAt: order.created_at,
         total: Number(order.total),
@@ -731,7 +731,7 @@ checkoutForm.addEventListener("submit", async event => {
 
     const order = {
       id: data,
-      reference: `ECL-${String(data).slice(0, 8).toUpperCase()}`,
+      reference: `LP-${String(data).slice(0, 8).toUpperCase()}`,
       status: "New",
       createdAt: new Date().toISOString(),
       total: selectedCartItems.reduce((sum, item) => sum + item.price * item.quantity, 0),

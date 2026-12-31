@@ -424,7 +424,7 @@ function renderAdminOrders(orders) {
       <article class="admin-order-card">
         <div class="admin-order-heading">
           <div>
-            <h3>ECL-${escapeHtml(String(order.id).slice(0, 8).toUpperCase())}</h3>
+            <h3>LP-${escapeHtml(String(order.id).slice(0, 8).toUpperCase())}</h3>
             <small>${escapeHtml(date)}</small>
           </div>
           <strong>${formatAdminCurrency(order.total)}</strong>
