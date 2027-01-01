@@ -1900,13 +1900,13 @@ button {
 }
 
 .footer-credit {
-  color: #D6B36A !important;
+  color: #FFFFFF !important;
   font-weight: 500;
   text-decoration: none;
 }
 
 .footer-credit-brand {
-  color: #D6B36A;
+  color: #FFFFFF;
   font-weight: 800;
   letter-spacing: .04em;
   text-transform: uppercase;
@@ -1914,7 +1914,7 @@ button {
 
 .footer-credit:hover,
 .footer-credit:hover .footer-credit-brand {
-  color: #F1D58A;
+  color: #FFFFFF;
 }
 
 .social-links {
