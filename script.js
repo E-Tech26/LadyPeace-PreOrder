@@ -167,7 +167,9 @@ document.querySelectorAll("[data-taa-products]").forEach(productArea => {
 /* SUPABASE CONFIGURATION */
 const SUPABASE_URL = "https://erxwfakszjrfcpmpifss.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_eYN0OEd6IXwjMnd8o0zHdw_p7xESiKh";
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const supabaseClient = window.supabase
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  : null;
 const cartItemsElement = document.getElementById("cartItems");
 const cartTotalElement = document.getElementById("cartTotal");
 const cartCountElement = document.querySelector("[data-taa-cart-count]");
@@ -778,6 +780,14 @@ function renderMenuProducts(products) {
 }
 
 async function loadMenuProducts() {
+  if (!supabaseClient) {
+    document.querySelectorAll("[data-taa-products]").forEach(area => {
+      area.innerHTML = '<p class="reviews-empty reviews-error">Menu items could not be loaded because the database connection is unavailable.</p>';
+    });
+    menuSearchStatus.textContent = "The menu could not be loaded.";
+    return;
+  }
+
   const { data, error } = await supabaseClient
     .from("products")
     .select("id,name,description,category,price,quantity,image_url,is_available")
@@ -915,6 +925,12 @@ function sortReviews(resetExpandedState = true) {
 }
 
 async function loadReviews() {
+  if (!supabaseClient) {
+    reviewSummary.innerHTML = '<p class="reviews-empty reviews-error">Ratings could not be loaded.</p>';
+    reviewsList.innerHTML = '<p class="reviews-empty reviews-error">Reviews could not be loaded because the database connection is unavailable.</p>';
+    return;
+  }
+
   const { data, error } = await supabaseClient
     .from("reviews")
     .select("name,rating,review,status,created_at,owner_reply")
@@ -1007,7 +1023,7 @@ async function sendContactEmail(formData) {
       reply_to: formData.get("email"),
       subject: formData.get("subject"),
       message: formData.get("message"),
-      to_email: "mbaokechukwu2017@gmail.com"
+      to_email: "emekapeace36@gmail.com"
     }
   );
 }
